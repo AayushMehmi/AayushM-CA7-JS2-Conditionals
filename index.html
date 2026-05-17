@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Aayush Mehmi">
+    <title>Bear Ninja Hunter</title>
+</head>
+
+<body>
+    <p id="gameResults">Game results will appear here.</p>
+<script>
+
+let playerName = prompt("Welcome to Bear Ninja Hunter! Please enter your name:");
+alert("Hello " + playerName + "! Let's play Bear Ninja Hunter!");
+let playerChoice = prompt("Who are you: Bear, Ninja, or Hunter?");
+const computerChoice = "Bear";
+let winnerMessage = "";
+
+if (playerChoice === computerChoice) {
+    winnerMessage = "It's a Tie!!";
+} else {
+    switch (playerChoice) {
+        case "Bear":
+            switch (computerChoice) {
+                case "Ninja": winnerMessage = "You Win!!"; break;
+                case "Hunter": winnerMessage = "Computer Wins!!"; break;
+            }
+            break;
+        case "Ninja":
+            switch (computerChoice) {
+                case "Bear": winnerMessage = "Computer Wins!!"; break;
+                case "Hunter": winnerMessage = "You Win!!"; break;
+            }
+            break;
+        case "Hunter":
+            switch (computerChoice) {
+                case "Bear": winnerMessage = "You Win!!"; break;
+                case "Ninja": winnerMessage = "Computer Wins!!"; break;
+            }
+            break;
+        default:
+            winnerMessage = "Invalid choice!";
+    }
+}
+
+let resultMessage = playerName + " you chose " + playerChoice + "!<br><br>" + "The computer chose " + computerChoice + "!<br><br>" + winnerMessage;
+
+document.getElementById("gameResults").innerHTML = resultMessage;
+console.log(playerName + " you chose " + playerChoice + "!\n\n" + "The computer chose " + computerChoice + "!\n\n" + winnerMessage);
+
+</script>
+
+</body>
+</html>
